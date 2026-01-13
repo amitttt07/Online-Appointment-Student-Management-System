@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Appointment System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Profile Settings</h1>
+    <p class="page-subtitle">Manage your account information</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Personal Information</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('profile') }}">
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" id="username" class="form-control" value="{{ user.username }}" disabled>
+                <small style="color: var(--gray);">Username cannot be changed</small>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="full_name">Full Name *</label>
+                <input type="text" id="full_name" name="full_name" class="form-control" value="{{ user.full_name }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input type="email" id="email" name="email" class="form-control" value="{{ user.email }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" value="{{ user.phone or '' }}">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Change Password</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('profile') }}">
+            <input type="hidden" name="full_name" value="{{ user.full_name }}">
+            <input type="hidden" name="email" value="{{ user.email }}">
+            <input type="hidden" name="phone" value="{{ user.phone or '' }}">
+            
+            <div class="form-group">
+                <label class="form-label" for="current_password">Current Password</label>
+                <input type="password" id="current_password" name="current_password" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="new_password">New Password</label>
+                <input type="password" id="new_password" name="new_password" class="form-control" minlength="6">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Change Password</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Account Information</h2>
+    </div>
+    <div class="card-body">
+        <p><strong>Role:</strong> <span class="badge badge-{{ user.role }}">{{ user.role }}</span></p>
+        <p><strong>Account Status:</strong> <span class="badge badge-{% if user.is_active %}active{% else %}inactive{% endif %}">{% if user.is_active %}Active{% else %}Inactive{% endif %}</span></p>
+        <p><strong>Member Since:</strong> {{ user.created_at.strftime('%B %d, %Y') }}</p>
+        <p><strong>Last Updated:</strong> {{ user.updated_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+    </div>
+</div>
+{% endblock %}

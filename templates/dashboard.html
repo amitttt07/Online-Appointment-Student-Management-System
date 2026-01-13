@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Appointment System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Welcome back, {{ session.full_name }}!</p>
+</div>
+
+<!-- Statistics -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Appointments</div>
+        <div class="stat-value">{{ stats.total_appointments }}</div>
+    </div>
+    
+    <div class="stat-card warning">
+        <div class="stat-label">Pending Approval</div>
+        <div class="stat-value">{{ stats.pending_appointments }}</div>
+    </div>
+    
+    <div class="stat-card success">
+        <div class="stat-label">Approved</div>
+        <div class="stat-value">{{ stats.approved_appointments }}</div>
+    </div>
+</div>
+
+<!-- Recent Appointments -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Recent Appointments</h2>
+        <a href="{{ url_for('appointments') }}" class="btn btn-primary btn-sm">View All</a>
+    </div>
+    
+    <div class="card-body">
+        {% if appointments %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.title }}</td>
+                        <td>{{ appointment.appointment_date }}</td>
+                        <td>{{ appointment.appointment_time }}</td>
+                        <td>
+                            <span class="badge badge-{{ appointment.status }}">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-center" style="color: var(--gray); padding: 40px 0;">
+            No appointments yet. <a href="{{ url_for('appointments') }}">Create your first appointment</a>
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Quick Actions</h2>
+    </div>
+    <div class="card-body">
+        <div class="flex gap-2">
+            <a href="{{ url_for('appointments') }}" class="btn btn-primary">Create Appointment</a>
+            <a href="{{ url_for('profile') }}" class="btn btn-secondary">Update Profile</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
